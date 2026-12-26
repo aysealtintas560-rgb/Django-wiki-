@@ -1,0 +1,22 @@
+{% extends "encyclopedia/layout.html" %}
+
+{% block title %}New Page{% endblock %}
+
+{% block body %}
+    <h1>Create New Page</h1>
+    {% if error %}
+        <p style="color: red;">{{ error }}</p>
+    {% endif %}
+    <form method="post">
+        {% csrf_token %}
+        <div>
+            <label for="title">Title</label><br>
+            <input id="title" type="text" name="title" value="{{ title|default:'' }}" required>
+        </div>
+        <div>
+            <label for="content">Markdown Content</label><br>
+            <textarea id="content" name="content" rows="10" cols="50" required>{{ content|default:'' }}</textarea>
+        </div>
+        <button type="submit">Save Page</button>
+    </form>
+{% endblock %}
